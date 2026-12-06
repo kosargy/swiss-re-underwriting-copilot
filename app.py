@@ -8,6 +8,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from visit_alerts import notify_visit_once
 from project_snapshot import build_project_snapshot, parse_project_snapshot
 from readiness import assess_development_readiness, assess_value_add_readiness
 from rent_roll import analyse_rent_roll, parse_rent_roll_csv, rent_roll_template
@@ -2009,6 +2010,7 @@ def render_development_workflow() -> None:
 
 
 st.title("Swiss Real Estate Underwriting Copilot")
+notify_visit_once(st.session_state, st.secrets)
 st.caption(
     "Decision support for core acquisitions, value-add strategies and "
     "ground-up developments · Portfolio MVP v1.1"

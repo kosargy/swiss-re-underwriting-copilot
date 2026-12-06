@@ -198,3 +198,26 @@ of treating it as a black box.
 
 1. PDF and rent-roll extraction with source citations
 2. Research feedback workflow and anonymized usage analytics
+
+## Optional email visit alerts
+
+Create a Resend account with the email address that should receive alerts and
+create a Sending access API key. The bundled Resend test sender only sends to
+the verified account address; it is not a general-purpose email sender.
+After deploying the patch, add this to **Streamlit Community Cloud → App
+settings → Secrets**. Never put the key in this repository.
+
+```toml
+[visit_alerts]
+enabled = true
+resend_api_key = "YOUR_PRIVATE_RESEND_KEY"
+recipient_email = "YOUR_RESEND_ACCOUNT_EMAIL"
+```
+
+Open the live app in a new private browser window and check the inbox (and spam).
+Changing widgets within that session does not trigger another attempt. Opening
+a new session or refreshing the page can send another. The fixed email contains
+no visitor identity, IP, browser details or other visitor data. It signals a
+new Streamlit session, not proof that a particular person used the tool.
+Alerts are best effort: delivery outages and full queues do not block the app.
+Set `enabled = false` to turn them off.
